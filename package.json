@@ -1,0 +1,14 @@
+{
+  "name": "berg-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "new-post": "node scripts/new-post.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "npx serve ."
+  },
+  "devDependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.12"
+  }
+}

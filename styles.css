@@ -8,16 +8,17 @@
 
 html,
 body {
-  height: 100%;
+  min-height: 100%;
   margin: 0;
 }
 
 body {
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   background: #fff;
   color: #111;
+  line-height: 1.6;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -27,17 +28,211 @@ body {
   }
 }
 
-main a {
-  font-size: clamp(2rem, 8vw, 4rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-  color: inherit;
-  border-bottom: 2px solid currentColor;
-  padding-bottom: 0.1em;
-  transition: opacity 0.15s ease;
+.site-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
 }
 
-main a:hover {
+.site-nav {
+  display: flex;
+  gap: 1.25rem;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.site-nav a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.site-nav a:hover {
+  opacity: 0.65;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.main-column {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.main-centered {
+  max-width: 42rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.main-centered .home-section {
+  text-align: left;
+  margin-top: 2.5rem;
+}
+
+.hero {
+  margin-bottom: 0.5rem;
+}
+
+.site-title {
+  font-size: clamp(2rem, 8vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.25rem;
+}
+
+.tagline {
+  margin: 0;
+  opacity: 0.65;
+  font-size: 1.05rem;
+}
+
+.home-section h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.muted {
   opacity: 0.6;
+  margin: 0;
+}
+
+.post-list,
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.post-list li,
+.project-list li {
+  margin-bottom: 0.65rem;
+}
+
+.post-list a {
+  font-weight: 500;
+  color: inherit;
+}
+
+.post-list time {
+  opacity: 0.55;
+  font-size: 0.9rem;
+  margin-left: 0.35rem;
+}
+
+.project-list a {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 0.1em;
+}
+
+.project-list a:hover {
+  opacity: 0.65;
+}
+
+.project-desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  opacity: 0.7;
+}
+
+.site-footer {
+  padding: 1.5rem 1.25rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
+}
+
+.post-header {
+  margin-bottom: 1.5rem;
+}
+
+.post-header h1 {
+  margin-bottom: 0.35rem;
+}
+
+.post-meta {
+  margin: 0;
+  opacity: 0.6;
+  font-size: 0.95rem;
+}
+
+.prose {
+  font-size: 1.05rem;
+}
+
+.prose :first-child {
+  margin-top: 0;
+}
+
+.prose h2,
+.prose h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.prose h2 {
+  font-size: 1.35rem;
+}
+
+.prose h3 {
+  font-size: 1.15rem;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1rem;
+}
+
+.prose a {
+  color: inherit;
+}
+
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+}
+
+.prose blockquote {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid color-mix(in srgb, currentColor 25%, transparent);
+  opacity: 0.9;
 }
